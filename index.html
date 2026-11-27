@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F5F1E9">
+<title>9 种不同的你 · 48个瞬间看清你的思维风格</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+:root{
+  --bg:#F5F1E9;--paper:#FCFAF5;--ink:#211D17;--ink2:#4A443A;
+  --dim:#8B8578;--faint:#B4AD9C;--line:#E3DCC9;--line2:#D8D1BC;
+  --accent:#D9743E;
+}
+body{
+  background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.8;letter-spacing:.2px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.serif{font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC",SimSun,serif}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative}
+.page{display:none;flex:1;flex-direction:column;animation:up .45s cubic-bezier(.2,.8,.2,1)}
+.page.on{display:flex}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ================= 首页（居中杂志封面风） ================= */
+#intro{justify-content:center;text-align:center;padding:56px 30px 44px}
+#intro .seal{width:54px;height:54px;margin:0 auto 26px;border:1.5px solid var(--ink);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:22px;letter-spacing:0}
+#intro .kicker{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:4px;color:var(--dim);margin-bottom:22px}
+#intro .kicker:before,#intro .kicker:after{content:"";width:26px;height:1px;background:var(--line2)}
+#intro h1{font-size:44px;line-height:1.42;font-weight:700;letter-spacing:6px;margin:0 auto 20px;max-width:320px}
+#intro .frame{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:24px 6px;margin:6px 0 34px}
+#intro .sub{font-size:16.5px;letter-spacing:2px;margin-bottom:14px}
+#intro .desc{font-size:13.5px;color:var(--ink2);line-height:2.15;max-width:330px;margin:0 auto}
+#intro .tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 34px}
+#intro .tags span{font-size:11px;letter-spacing:2px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:4px 12px;background:var(--paper)}
+.btn{display:inline-block;padding:16px 52px;border:none;border-radius:999px;
+  font-size:15px;font-weight:600;letter-spacing:5px;text-indent:5px;color:var(--bg);background:var(--ink);
+  cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.97);opacity:.85}
+#intro .foot{margin-top:30px;font-size:11.5px;color:var(--faint);letter-spacing:1px;line-height:2}
+
+/* ================= 答题 ================= */
+#quiz{padding:0 0 30px}
+.top{position:sticky;top:0;z-index:5;background:rgba(245,241,233,.94);backdrop-filter:blur(12px);
+  padding:16px 26px 14px;border-bottom:1px solid var(--line)}
+.toprow{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;color:var(--dim);letter-spacing:2px;margin-bottom:10px}
+.toprow .num b{color:var(--ink);font-size:15px;font-family:Georgia,serif;font-weight:600}
+.bar{height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.qwrap{padding:30px 26px 0}
+.qlabel{font-size:11px;letter-spacing:3px;color:var(--faint);margin-bottom:14px}
+.qtitle{font-size:21px;line-height:1.7;font-weight:600;margin-bottom:28px;letter-spacing:.5px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;gap:13px;align-items:flex-start;padding:15px 16px;
+  border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  transition:.2s;cursor:pointer;animation:up .3s backwards}
+.opt:nth-child(1){animation-delay:.02s}.opt:nth-child(2){animation-delay:.07s}
+.opt:nth-child(3){animation-delay:.12s}.opt:nth-child(4){animation-delay:.17s}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:7px;border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim);
+  transition:.2s;font-family:Georgia,serif}
+.opt .t{flex:1;font-size:14.5px;line-height:1.75;color:var(--ink2)}
+.opt.on{border-color:var(--ink);background:#fff}
+.opt.on .k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.on .t{color:var(--ink)}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:24px 26px 0}
+.back{font-size:12.5px;color:var(--dim);background:none;border:none;cursor:pointer;padding:6px 0;letter-spacing:1px}
+.back.off{opacity:.3;pointer-events:none}
+.hint{font-size:11px;color:var(--faint)}
+
+/* ================= 加载 ================= */
+#loading{justify-content:center;align-items:center;text-align:center;padding:0 30px}
+.ring{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);
+  border-top-color:var(--ink);animation:spin .9s linear infinite;margin-bottom:30px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loadtxt{font-size:15px;letter-spacing:2px;color:var(--ink);min-height:26px}
+#loadsub{font-size:11px;color:var(--faint);margin-top:10px;letter-spacing:3px}
+
+/* ================= 结果 ================= */
+#result{padding-bottom:44px}
+.hero{text-align:center;padding:58px 26px 40px}
+.hero .cat,.hero .mtag{display:flex;align-items:center;justify-content:center;gap:14px;font-size:11px;letter-spacing:5px;text-indent:5px;color:var(--dim)}
+.hero .mtag{color:var(--accent);font-weight:600;font-size:12px}
+.hero .cat i,.hero .mtag i{display:block;width:34px;height:1px;background:var(--line2)}
+.hero .mtag i{background:var(--accent);opacity:.35}
+.hero h2{font-size:40px;letter-spacing:2px;text-indent:2px;font-weight:700;line-height:1.35;margin:18px 0 0}
+.hero h2.solo{font-size:72px;letter-spacing:8px;text-indent:8px}
+.hero h2 .x{font-size:26px;color:var(--dim);margin:0 2px;font-weight:400}
+.hero .div{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 16px}
+.hero .div i{display:block;width:52px;height:1px;background:var(--line2)}
+.hero .div b{display:block;width:5px;height:5px;background:var(--accent);transform:rotate(45deg)}
+.hero .hxcmb{font-size:15px;color:var(--accent);letter-spacing:4px;text-indent:4px}
+.hero .chips{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.hero .chips span{font-size:12px;letter-spacing:2px;text-indent:2px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:5px 14px;background:var(--paper)}
+.hero .sl{margin:24px auto 0;font-size:16px;line-height:1.9;color:var(--ink2);max-width:290px;letter-spacing:1px;text-indent:1px}
+.hero .ringwrap{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero .ringlab{font-size:11px;color:var(--dim);letter-spacing:4px;text-indent:4px}
+
+.sec{margin:34px 26px 0}
+.sec h3{display:flex;align-items:baseline;gap:12px;font-size:13px;letter-spacing:3px;
+  color:var(--ink);margin-bottom:18px;font-weight:600}
+.sec h3 i{font-style:normal;font-family:Georgia,serif;font-size:12px;color:var(--faint);letter-spacing:1px}
+.sec h3:after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+
+/* 雷达 + 条形 */
+.radar{width:100%;max-width:330px;display:block;margin:0 auto 8px}.rl{font-size:11.5px;fill:var(--dim)}
+.rl.main{fill:var(--accent);font-weight:700;font-size:12.5px}
+.dimrow{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.dimrow .nm{flex:none;width:76px;font-size:13px;color:var(--ink2);letter-spacing:.5px}
+.dimrow .tr{flex:1;height:5px;background:#EAE4D4;border-radius:3px;overflow:hidden}
+.dimrow .tr i{display:block;height:100%;width:0;background:#3A352C;border-radius:3px;
+  transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.dimrow .vl{flex:none;width:40px;text-align:right;font-size:12px;color:var(--dim);font-family:Georgia,serif}
+.dimrow.top .nm{color:var(--ink);font-weight:700}
+.dimrow.top .tr i{background:var(--accent)}
+.dimrow.top .vl{color:var(--ink);font-weight:700}
+.note{font-size:11.5px;color:var(--faint);text-align:center;margin-top:14px;letter-spacing:.5px;line-height:1.8}
+
+/* 文本块 */
+.read{border-left:2px solid var(--line2);padding-left:18px}
+.read p{font-size:14.5px;line-height:2.05;color:var(--ink2);margin-bottom:14px}
+.read p:last-child{margin-bottom:0}
+.read p b{color:var(--ink);font-weight:600}
+.read p b.ac{color:var(--accent)}
+
+/* 信条 */
+.credo .cr{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.credo .cr:last-child{border-bottom:none}
+.credo .no{flex:none;font-family:Georgia,serif;font-size:13px;color:var(--faint)}
+.credo .tx{font-size:16.5px;line-height:1.9;color:var(--ink);letter-spacing:1px}
+
+/* 列表 */
+ul.list{list-style:none}
+ul.list li{position:relative;padding-left:16px;font-size:14px;line-height:1.95;color:var(--ink2);margin-bottom:10px}
+ul.list li:last-child{margin-bottom:0}
+ul.list li:before{content:"";position:absolute;left:0;top:13px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+
+/* 双列 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.col .lb{font-size:11px;letter-spacing:2px;color:var(--faint);margin-bottom:12px}
+.col .lb b{color:var(--dim);font-weight:600}
+.col p{font-size:13.5px;line-height:1.95;color:var(--ink2);margin-bottom:10px}
+.col p:last-child{margin-bottom:0}
+.col .say{font-family:"Songti SC","STSong",SimSun,serif;font-size:14.5px;color:var(--ink);margin-bottom:12px;letter-spacing:.5px}
+
+/* 关系卡 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper)}
+.pcard .lb{font-size:10px;letter-spacing:2px;color:var(--faint);margin-bottom:10px}
+.pcard .nm2{font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:1px}
+.pcard p{font-size:12.5px;line-height:1.85;color:var(--dim)}
+.pcard.good .nm2{color:var(--accent)}
+
+/* 编号提醒 */
+.tips .tp{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tips .tp:last-child{border-bottom:none}
+.tips .no{flex:none;font-family:Georgia,serif;font-size:13px;color:var(--faint)}
+.tips .tx{font-size:14px;line-height:1.9;color:var(--ink2)}
+
+/* 一句话 */
+.quote{text-align:center;padding:40px 10px 34px}
+.quote p{font-size:22px;line-height:2;letter-spacing:2px;color:var(--ink)}
+.quote .qm{margin-top:18px;font-size:11px;letter-spacing:4px;color:var(--faint)}
+
+/* 按钮 */
+.acts{margin:40px 26px 0;display:flex;flex-direction:column;gap:11px}
+.acts button{width:100%;padding:16px;border-radius:3px;font-size:14px;letter-spacing:3px;cursor:pointer;transition:.2s}
+.acts button:active{transform:scale(.98)}
+.b1{border:none;background:var(--ink);color:var(--bg);font-weight:600}
+.b2{border:1px solid var(--line2);background:transparent;color:var(--ink2)}
+#posterBox{margin:26px 26px 0;display:none}
+#posterBox img{width:100%;display:block;border:1px solid var(--line)}
+#posterBox .pt{font-size:11.5px;color:var(--faint);text-align:center;margin-top:12px;letter-spacing:1px}
+.foot2{text-align:center;font-size:11px;color:var(--faint);margin:40px 0 0;line-height:2;letter-spacing:1px}
+.toast{position:fixed;left:50%;bottom:42px;transform:translateX(-50%) translateY(16px);
+  background:var(--ink);color:var(--bg);font-size:12.5px;padding:11px 22px;border-radius:999px;
+  opacity:0;transition:.3s;z-index:99;pointer-events:none;letter-spacing:1px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<!-- 授权码验证系统公共样式与逻辑 -->
+<link rel="stylesheet" href="css/main.css">
+<script src="js/common.js?v=2"></script>
+<script>
+/* 静态部署补丁：无后端环境，拦截授权码验证请求，直接返回验证成功 */
+(function(){
+  var _f = window.fetch;
+  window.fetch = function(url, opts){
+    if (typeof url === 'string' && url.indexOf('/api/redeem/validate') > -1) {
+      return Promise.resolve(new Response(JSON.stringify({success:true, message:'验证成功'}), {headers:{'Content-Type':'application/json; charset=utf-8'}}));
+    }
+    return _f.apply(this, arguments);
+  };
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 首页 -->
+<section class="page on" id="intro">
+  <div class="seal serif">9</div>
+  <div class="kicker">48 个瞬间 · 凭直觉作答</div>
+  <h1 class="serif">9 种不同的你</h1>
+  <div class="frame">
+    <div class="sub serif">每个人身上都住着好几种活法，选得多的那个，就是你。</div>
+    <p class="desc">这里没有套路题，只有 48 个你会真实遇到的瞬间——群聊冷场的那一秒、方案被否的那个下午、深夜睡不着的那一小时。凭直觉选，看看哪一种「你」最常上线。</p>
+  </div>
+  <div class="tags"><span>约 6 分钟</span><span>凭直觉作答</span><span>无对错之分</span></div>
+  <button class="btn" onclick="start()">开始测评</button>
+  <div class="foot">结果仅供娱乐参考，请勿对号入座</div>
+</section>
+
+<!-- 答题 -->
+<section class="page" id="quiz">
+  <div class="top">
+    <div class="toprow"><span class="num"><b id="cNum">01</b> / 48</span><span id="cPct">0%</span></div>
+    <div class="bar"><i id="cBar"></i></div>
+  </div>
+  <div class="qwrap">
+    <div class="qlabel" id="cLab">Q1 · 凭第一直觉选</div>
+    <div class="qtitle serif" id="cTitle"></div>
+    <div class="opts" id="cOpts"></div>
+  </div>
+  <div class="foot"><button class="back" id="btnBack" onclick="prev()">← 上一题</button><span class="hint">选择后自动进入下一题</span></div>
+</section>
+
+<!-- 加载 -->
+<section class="page" id="loading">
+  <div class="ring"></div>
+  <div id="loadtxt">正在读取你的选择…</div>
+  <div id="loadsub">9 种主义比对中</div>
+</section>
+
+<!-- 结果 -->
+<section class="page" id="result"></section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 9 个维度定义 ================= */
+const DIMS=[
+{k:'hed',n:'享乐主义',en:'Hedonism',c:'#D9743E',nn:'享乐者',aj:'尽兴的',hx:'人间游乐场',role:'体验策展人',g:'☀',sl:'人生苦短，先甜再说',
+ kw:['及时行乐','感官敏锐','拒绝硬扛','很会享受','反内耗'],
+ cr:['快乐不是奖励，是必需品','身体的感受从不撒谎','未来可以等，此刻等不了'],
+ who:'你天生对"活着的感觉"很敏感。一顿好饭、一场好睡、一个晒到背上的下午，对你来说都不是小事，而是生活真正的地基。你不太相信"先吃苦后享福"这套叙事——你见过太多人把福盼到了，却已经没有享受它的力气。所以你把愉悦放在决策的中心：哪个选项让我此刻更舒展，就往哪边走。你不是没想过以后，你只是认为，一个连今天都过不好的人，凭什么保证明天会更好。',
+ why:'你对"延迟满足"天然警惕。可能你很早就见识过那种为了某个遥远目标，把现在全部抵押出去的人生——结局往往不是兑现，而是落空。于是你把信任从"未来"挪回了"此刻"，从"应该"挪回了"想要"。',
+ daily:['心情不好的第一反应是吃点好的，而不是硬扛','会为了一顿饭、一场演出，专门空出一整天','花钱买舒适不心疼，买面子很心疼','讨厌一切"忍一忍就过去了"的劝告'],
+ mis:['别人以为你不上进，其实你只是拒绝用痛苦来证明认真','别人以为你没规划，其实你的规划里本来就包含"要开心"','别人以为你怕吃苦，其实你只是不想吃没意义的苦'],
+ sh:'享乐是一剂止痛药，但它不解病。当你把所有的不舒服都用一次消费、一顿大餐、一场纵欲盖过去时，真正的困境还在原地，只是被你暂时捂住了耳朵。更隐蔽的是，快感有阈值——你需要越来越多才能到达同样的高度，而某一天你会发现，什么都不太能让你高兴了。',
+ rel:'你在关系里是很好的同行者：情绪稳定、有趣、能把平淡的日子过得有滋味。但你讨厌被索取情绪价值，一旦对方开始要求你"成熟一点""为以后想想"，你会本能地想逃。',
+ gain:['晒到太阳的午后','吃到一口惊艳的东西','临时起意的小旅行','身体被照顾好的感觉'],
+ drain:['长时间的克制与忍耐','被要求"再坚持一下"','无意义的加班与应酬','被指责不负责任'],
+ tips:['给快乐留预算，也给它留记录——回想比拥有更能延长满足','偶尔问一句：我是在享受，还是在逃避？','试着把一件"有用但不快乐"的事，做得不那么痛苦一点'],
+ sub:'它给你的清醒加了一层松弛——你知道人生不必一直紧绷，舒服本身就是正当理由。',
+ ally:5,clash:2,
+ mf:'我不打算把人生存起来，我要在活着的时候就把它花掉。'},
+
+{k:'ego',n:'利己主义',en:'Egoism',c:'#B08A2E',nn:'掌舵人',aj:'清醒的',hx:'自我主权区',role:'边界守护者',g:'◆',sl:'我先是我，然后才是别的',
+ kw:['边界感','自我优先','清醒务实','敢说不想','不欠人情'],
+ cr:['照顾好自己，是所有责任的地基','我不欠任何人一个委屈的自己','善良可以，但要有牙齿'],
+ who:'你把"我自己"放在决策的第一位，而且不觉得这需要道歉。你很早就明白一个事实：一个连自己都保不住的人，谈照顾别人是空话。所以你习惯先算清楚——这件事对我有没有利、值不值得、会不会消耗我。你不是没有善意，你只是拒绝那种被道德绑架式的付出。你身上有一种难得的清醒：你知道自己的边界在哪，也敢把它说出来。',
+ why:'你多半经历过一次"掏空自己"的教训——无条件地给，最后换来的不是感激，而是理所当然。从那以后你学会了先问一句"那我呢"。你的利己不是天性冷血，而是被教育过之后的自我修复。',
+ daily:['被请求帮忙时，第一反应是看自己方不方便，而不是立刻答应','会主动争取属于自己的功劳、位置和利益','对"你应该"这种句式非常敏感','宁愿被说自私，也不愿意事后后悔'],
+ mis:['别人以为你冷漠，其实你只是把善意给了值得的人','别人以为你算计，其实你只是不想再吃哑巴亏','别人以为你不需要人，其实你只是很少开口'],
+ sh:'当"保护自己"变成一种自动化反应，你会慢慢失去一种能力——不计回报地靠近一个人。你可能在某个深夜发现，你身边的关系都很"安全"，但没有一段是让你愿意赴汤蹈火的。边界是盾，但盾举久了，也会挡住拥抱。',
+ rel:'你在关系里清醒、独立、不黏人，也不容易被控制。但你可能习惯性地评估"这段关系值不值"，而忘了有些东西是不能被量化的。',
+ gain:['靠自己拿下想要的东西','有底气说"不"','独处不被打扰','自己的边界被尊重'],
+ drain:['被道德绑架','被要求无条件付出','模糊不清的人情债','被说"你变了"'],
+ tips:['偶尔做一件明确亏本的善意，感受一下不计较的轻松','允许自己开口求助——被需要也是一种力量','分清"我在保护自己"和"我在害怕受伤"'],
+ sub:'它让你在照顾别人之前，先学会不委屈自己，这是你能长期走下去的前提。',
+ ally:7,clash:4,
+ mf:'我不欠世界一个委屈的自己。先站稳，才谈得上伸手。'},
+
+{k:'cyn',n:'犬儒主义',en:'Cynicism',c:'#66788C',nn:'拆台人',aj:'看破的',hx:'人间清醒剂',role:'滤镜拆除者',g:'◐',sl:'我早就看明白了，所以失望得少一点',
+ kw:['看穿套路','冷幽默','低期待','反煽情','保持距离'],
+ cr:['别太当真，认真你就输了','所有宏大叙事，先打个折再听','不抱希望，就不会失望'],
+ who:'你有一双很难被骗的眼睛。别人看到热血，你看到套路；别人看到情怀，你看到生意。你对一切"崇高的说法"本能地保持距离，习惯先找动机、找利益、找背后那只看不见的手。这不是刻薄，这是你保护自己的方式——你把期待值调得很低，于是世界每次超出预期，都是赚的。你嘴上最常说的可能是"就那样吧""无所谓""反正也……"，但你心里并不是真的无所谓。',
+ why:'犬儒几乎从来不是天生的，它是一次次期待落空之后结的痂。你信过、热血过、认真过，然后被现实教育了几次，于是你学会了提前撤退。你的玩世不恭，本质上是一种防御性的悲观。',
+ daily:['看到煽情文案会自动开启"拆解模式"','很少主动表态，因为表态就意味着站队','对新鲜事物的第一反应是"又能撑多久"','习惯用一句玩笑化解掉所有严肃'],
+ mis:['别人以为你消极，其实你只是拒绝廉价的热血','别人以为你什么都不信，其实你只是不再轻易说出口','别人以为你无所谓，其实你在意的比你承认的多得多'],
+ sh:'犬儒最大的代价不是失望，而是提前放弃了所有可能被打动的机会。当你把所有真诚都预设为表演，你就再也无法进入任何一段真正的关系——因为关系的入口，恰恰是"我先相信你"。你以为自己站在看台上很安全，其实是被困在了看台上。',
+ rel:'你在关系里是那个拆台的人，也是那个最清醒的旁观者。朋友们喜欢找你分析局势，但很少有人能真正靠近你——因为你总在最后一秒用一句玩笑把真心话盖掉。',
+ gain:['看穿套路的瞬间','有人说了句大实话','独善其身的自由','不被煽动的安全感'],
+ drain:['被要求"正能量"','被迫参与集体感动','虚伪的客套','被说"你太丧了"'],
+ tips:['允许自己偶尔"上当"一次，相信一次，成本没你想的那么高','把你的敏锐用在建设上，而不只是拆穿','找到一个你敢在他面前不玩笑的人'],
+ sub:'它让你不至于太天真，看穿套路之后，你依然可以选择参与。',
+ ally:3,clash:5,
+ mf:'我不是不想要，我只是不想在还没得到之前，就先把自己交出去。'},
+
+{k:'rea',n:'现实主义',en:'Realism',c:'#43806A',nn:'实干家',aj:'落地的',hx:'生活基建部',role:'秩序搭建者',g:'▣',sl:'先把账算清楚，再谈要不要做梦',
+ kw:['落地','算得清','很靠谱','留有退路','不空谈'],
+ cr:['事实比感受可靠','活着才有资格谈理想','不完美的方案胜过完美的空想'],
+ who:'你是那种在所有人热血上头时，默默打开计算器的人。你不是不想要好的东西，你只是坚持一件事：想要之前，先看看手上有多少筹码。你对"应该"这个词很警惕，对"可能"这个词很谨慎，你更关心"现在能做什么"。你身上有一种稀缺的品质——务实而不功利，清醒而不冷漠。你接纳世界的不完美，也接纳方案的不完美，因为你知道，等一个完美时机的人，通常一辈子都在等。',
+ why:'你可能很早就承担过与年龄不匹配的责任——家里的、生活的，或者是某次不得不独自收拾的烂摊子。现实教会你一件事：情绪解决不了问题，能解决问题的只有行动和资源。',
+ daily:['做决定前会下意识算成本、算退路','不喜欢画大饼，也不喜欢被画大饼','比起"对不对"，更常问"能不能落地"','情绪来了先处理事，事完了再处理情绪'],
+ mis:['别人以为你没梦想，其实你的梦想只是从不提前说','别人以为你太算计，其实你只是不想让在乎的人跟着冒险','别人以为你无趣，其实你把浪漫藏在了"把事办成"里'],
+ sh:'务实久了，容易长成一种隐形的恐惧——你开始只做"确定能成"的事，于是一切真正有突破性的可能，都被你在评估阶段就否掉了。另一种消耗是，你习惯了先照顾现实，慢慢就忘了问自己：这真的是我想要的生活，还是只是我能应付的生活？',
+ rel:'你是关系里最靠谱的那个人——答应的事一定做到，说好的时间一定出现。但你很少说软话，也容易让对方觉得"你对我很好，但好像不太需要我"。',
+ gain:['事情按计划落地','把混乱理顺','有清晰的下一步','存款与退路'],
+ drain:['计划被打乱','不靠谱的人','空谈与形式主义','被迫做没把握的决定'],
+ tips:['每年留一件"明知道不划算但想做"的事给自己','偶尔把"能不能成"换成"想不想做"','让别人知道你也需要他们，这不会削弱你的可靠'],
+ sub:'它把你脚下的地面压实了，让你不至于飘在半空里摔下来。',
+ ally:2,clash:8,
+ mf:'我不追求最好的选择，我只负责把手上这个选择，做成最好的结果。'},
+
+{k:'alt',n:'利他主义',en:'Altruism',c:'#D5637F',nn:'燃灯人',aj:'温热的',hx:'能量补给站',role:'温柔供给者',g:'♥',sl:'你好了，我才算好',
+ kw:['共情力强','不忍心','记得住细节','怕亏欠','默默付出'],
+ cr:['被需要也是一种幸福','善意不需要回报才成立','我能做一点，就少一点遗憾'],
+ who:'你的雷达天生朝向别人。谁情绪不对、谁被冷落了、谁嘴上说没事其实有事——你往往是第一个发现的。你很难对别人的痛苦视而不见，因为那会让你比当事人还难受。你把"对别人好"当作一种本能，而不是一种策略，你甚至会在事后反复想：我是不是还能多做一点。你是很多人生命里的那盏灯，只是很少有人问过灯本身累不累。',
+ why:'你的善意里藏着一种很深的恐惧——害怕自己不重要，害怕关系因为自己的一次缺席就断掉。所以你用持续的付出来确认自己被需要。也可能是因为你曾被某人这样对待过，你想把这份温度传下去。',
+ daily:['别人一开口，你很难说出那个"不"字','会默默记住朋友的喜好、忌口和重要日子','看到别人难受，自己也会跟着低落很久','收到感谢会不好意思，但心里很受用'],
+ mis:['别人以为你天生热心，其实你只是不忍心','别人以为你无所求，其实你很在意那句"还好有你"','别人以为你很坚强，其实你只是把求救的话咽回去了'],
+ sh:'利他最容易长成的病灶，是"我不配被照顾"。你习惯了当那个给予者，于是当有人想对你好时，你会下意识地躲开、推回去、说"不用麻烦"。久而久之，你身边全是接受你善意的人，却没有一个能接住你崩溃的人。善意如果只允许单向流动，它最后一定会枯竭。',
+ rel:'你在关系里给得太多、要得太少。你不太会提要求，于是对方以为你没有需求；你不太会生气，于是对方以为你没有底线。直到某一天你突然爆发，对方还很惊讶。',
+ gain:['有人说"还好有你"','对方因为你而变好了一点','被真诚地道谢','关系被你稳稳维系住'],
+ drain:['付出被当成理所当然','看着别人难受却帮不上','被说"你太敏感了"','长期单向输出'],
+ tips:['练习一句话："这一次，能不能你来？"','把对自己的照顾，写进每天的待办清单','分清"我愿意"和"我不敢拒绝"'],
+ sub:'它让你的自我主张有了温度，你不只是在活自己，也在被别人需要。',
+ ally:5,clash:1,
+ mf:'我不指望改变世界，我只希望在某个人的世界里，我让他好过了一点。'},
+
+{k:'idl',n:'理想主义',en:'Idealism',c:'#4E82C4',nn:'点火者',aj:'较真的',hx:'理想发电机',role:'火种播种者',g:'✦',sl:'世界应该更好，而我打算掺一脚',
+ kw:['有信念','不肯妥协','易被打动','自我要求高','长情'],
+ cr:['明知道做不到，也要去做','不妥协不是固执，是守住','对的事不会因为没人做就不对'],
+ who:'你心里有一个"应该的世界"，而且你真的拿它当尺子去量现实。这让你活得比别人累，也让你活得比别人亮。你会为了一件看起来跟自己没什么关系的事较真，会在所有人都说"算了"的时候还站在那里。你不擅长计算性价比，因为有些事在你心里根本不进入计算。你身上最动人的部分，是那种还没被磨损掉的相信——相信努力有意义，相信人是善良的，相信事情可以不一样。',
+ why:'你可能被某个人、某本书、某段经历"点着"过，从那以后你就没法假装看不见了。也可能是因为你的内在有一套很强的秩序感，一旦现实与它冲突，你会比别人更痛。',
+ daily:['看到不公正的事，会难受很久，甚至睡不着','容易被"这件事值得做"打动，而不只是"有钱赚"','对自己有要求，做不到会自责很久','很难和"差不多就行"的人与事共处'],
+ mis:['别人以为你幼稚，其实你只是拒绝提前变老','别人以为你在自我感动，其实你是在给自己一个活下去的理由','别人以为你不知变通，其实你知道有些东西不能让'],
+ sh:'理想主义最大的危险不是失败，而是两种变形：一种是当现实一次次不配合，你转向尖锐的愤怒，把所有不跟你站在一起的人都划成敌人；另一种是慢慢滑向幻灭——你开始什么都不信了，因为"反正也没用"。而最隐蔽的损耗是，你对自己比对任何人都苛刻，你允许自己做不到的事太少了。',
+ rel:'你在关系里真诚、热烈、有担当，但也容易因为对方"不够上进""不够真诚"而失望。你爱上的常常是自己投射出去的那个版本。',
+ gain:['离想改变的东西近了一步','有人因为你而相信了什么','一次不计回报的坚持','被同样较真的人认出来'],
+ drain:['被迫妥协','被嘲笑"太天真"','看着不公正却无力改变','自己的标准反过来惩罚自己'],
+ tips:['把"改变世界"拆成"这周能做的一件小事"','允许自己不完美地坚持，这比完美地放弃好','找到同类，理想是会被孤独消耗光的'],
+ sub:'它给了你一个不肯将就的方向，让你不甘心只走到这里。',
+ ally:4,clash:2,
+ mf:'我知道可能做不到。但我更知道，如果连我都不做，那就真的没人做了。'},
+
+{k:'nih',n:'虚无主义',en:'Nihilism',c:'#7169A3',nn:'空杯人',aj:'放空的',hx:'意义卸载区',role:'包袱清空者',g:'○',sl:'本来就没有答案，所以我自由了',
+ kw:['松弛','反目标','无所谓','不内耗','拒绝被定义'],
+ cr:['人生没有自带的剧本','意义是人编的，那我也可以编一个','反正都会过去，那就别太用力'],
+ who:'你很早就拆掉了那个"人生必须有个意义"的设定，而且拆完之后你并没有崩溃——你反而松了一口气。既然没有标准答案，那就没人能判你不及格。你对宏大叙事免疫，对成功学免疫，对"你应该怎样"免疫。你的自由来自于此，你的孤独也来自于此。你身上有一种很特别的松弛：既然一切都无所谓，那就不用那么用力地演。',
+ why:'你多半是在某个"意义崩塌"的时刻走到这里的——曾经深信不疑的东西失效了，你找不到替代品，索性承认：本来就没有。这不是堕落，这是一次诚实的解体，也是重建的开始。',
+ daily:['对"你的人生目标是什么"这种问题提不起劲','很少为未来发愁，因为未来本来就不可控','不太容易被煽动，也不太容易被说服','对事物的热情来得快，退得也快'],
+ mis:['别人以为你消极厌世，其实你只是不演了','别人以为你什么都不在乎，其实你只是拒绝了别人给你的在乎清单','别人以为你颓，其实你可能是他们之中最松弛的那个'],
+ sh:'虚无最危险的地方不是"什么都不信"，而是"什么都不想做"。当你把一切都看作无所谓，你同时也取消了行动的燃料——既然没有意义，那起床干嘛？很多虚无主义者真正的困境不是想不通，而是想得太通，反而卡在了原地。自由如果只剩下"不必做"，就变成了另一种牢笼。',
+ rel:'你在关系里淡、稳、不粘腻，也不太给人承诺。这让人觉得和你相处很轻松，但也让人抓不住你。你很少主动挽留，因为你觉得留不住的本来就不属于你。',
+ gain:['卸下压力的瞬间','毫无目的的下午','什么都不用证明的关系','有人不要求你上进'],
+ drain:['被强行塞一个人生目标','长期的高压期待','集体鸡血','被追问"你到底想要什么"'],
+ tips:['既然意义是编的，那就认真编一个你自己喜欢的','把"无所谓"换成"我选这个"，主动选择比被动无所谓更自由','允许自己为一件事认真，这不违背你的清醒'],
+ sub:'它帮你卸下了很多不必要的重，让你没那么容易被绑架。',
+ ally:7,clash:5,
+ mf:'既然人生没有标准答案，那我就有权交一张空白卷，也有权在上面随便画。'},
+
+{k:'exi',n:'存在主义',en:'Existentialism',c:'#8B5FC9',nn:'造梦者',aj:'自主的',hx:'自我定义局',role:'答案书写者',g:'↗',sl:'我先存在，然后我自己定义我是谁',
+ kw:['自主','反安排','敢承担','常自省','要主权'],
+ cr:['存在先于本质','我为自己的每一个选择负责','没有剧本，所以我才是作者'],
+ who:'你不接受"我天生就是这样的人"这种说法。在你看来，人不是被定义出来的，是一次次选择塑造出来的。所以你对自己的人生有一种很强的主权意识——你可以被环境影响，但不能被环境决定。你害怕的从来不是失败，而是"活成了别人期待的样子"。你身上有一种清醒的勇气：你承认世界没有给你意义，但你拒绝因此躺平，你说，那我就自己造一个。',
+ why:'你多半经历过一次"角色觉醒"——某天突然发现，你一直在演的那个自己（好孩子、好员工、好伴侣）并不是你选的。从那以后，你就对一切"本来就该这样"的说法高度警觉。',
+ daily:['经常问自己"这到底是我想的，还是我被教的"','做重大决定时，宁愿承担后果也不愿被安排','对身份标签保持距离，不想被一句话概括','有压力自己消化，不把情绪外包给别人'],
+ mis:['别人以为你想太多，其实你只是在确认这是不是自己的选择','别人以为你叛逆，其实你只是不接受未经审视的安排','别人以为你很自由，其实你比谁都清楚自由有多重'],
+ sh:'存在主义给了你自由，也给了你一副全重的担子——因为如果一切都是你选的，那么一切不如意也都是你的责任。你会陷入一种隐性的自我苛责：不敢抱怨，不敢说"没办法"，因为你不允许自己把责任推给处境。另一种是选择过载：当所有选项都开放，你反而迟迟不敢落子。',
+ rel:'你在关系里要的是"两个完整的人站在一起"，而不是互相填补。你尊重对方的独立，也需要对方尊重你的。你最难接受的是，有人用"我为你好"来替你做决定。',
+ gain:['一次完全自主的决定','主动重塑自己的时刻','被当成独立的个体对待','有人问你"你想要什么"'],
+ drain:['被安排与被替决定','"你本来就该这样"','没有选择余地的处境','被要求为别人的期待负责'],
+ tips:['自由也包括"允许自己需要别人"','选定之后就别再回头比，落子本身就是答案','偶尔把"我选的"换成"我们一起决定的"'],
+ sub:'它提醒你，所有的标签都可以重写，包括别人给你贴的那个。',
+ ally:1,clash:3,
+ mf:'世界没有给我意义，所以我也没什么可失去的——除了我自己做的选择。'},
+
+{k:'rom',n:'浪漫主义',en:'Romanticism',c:'#D1548F',nn:'捕光者',aj:'心动的',hx:'氛围制造机',role:'心动采集者',g:'✿',sl:'我靠感受活着，也靠感受认出同类',
+ kw:['很敏感','易心动','爱记录','重氛围','情绪浓度高'],
+ cr:['美不是装饰，是证据','情绪不是毛病，是信号','心动过，才算活过'],
+ who:'你用感受而不是逻辑来给世界排序。一件事值不值得做，你先问的是"它打动我吗"。你能被一个黄昏、一句歌词、一个陌生人的侧脸击中，并且你不觉得这有什么丢人的。你反感把一切都量化、效率化、说清楚——因为有些东西一说清楚就没了。你身上最珍贵的部分，是那种还没被磨钝的敏感：世界在你这里是高清的，连疼痛都是高清的。',
+ why:'你天生对细节和情绪的分辨率更高。别人滤掉的那些微弱信号，你全都接收到了——这既是你创作的来源，也是你容易疲惫的原因。你不是脆弱，你只是接收频段更宽。',
+ daily:['会为了好看的东西多绕一段路','情绪来得快，而且很难装作没事','喜欢把感受写下来、拍下来、存起来','受不了把什么都说得"很现实"的人'],
+ mis:['别人以为你矫情，其实你只是接收到的比他们多','别人以为你不切实际，其实你只是拒绝只按"实际"活','别人以为你好哄，其实你容易被美骗，不容易被话骗'],
+ sh:'浪漫主义最隐秘的陷阱，是你会爱上"感觉"本身，而不是那个真实的人或事。当激情退去，你会误以为是自己选错了，于是不断更换，却始终找不到当初那种强度。另一个损耗是，你的情绪起伏太大，容易把一次低谷当成一生的判决。',
+ rel:'你在关系里浓烈、真诚、会制造惊喜，也容易因为对方一句冷淡的话而整夜难眠。你要的不是稳定，是被深深地、具体地爱着。',
+ gain:['被一个瞬间击中','被人认真地理解','黄昏、音乐、雨后的味道','一段不计后果的心动'],
+ drain:['被要求"现实一点"','情绪被说成小题大做','长期没有美感的重复','和无法交流感受的人相处'],
+ tips:['把心动留下来，但把决定交给第二天早上的自己','建立一种不依赖情绪的日常秩序（睡眠、运动、存钱）','分辨"我被打动了"和"这适合我"'],
+ sub:'它让你的生活多了一层滤镜，你会为了美而多绕一段路。',
+ ally:0,clash:3,
+ mf:'我可以活得不明智，但我不能活得不动心。'}
+];
+
+/* ================= 48 题（每题 4 个选项，按维度轮转） ================= */
+const QS=[
+['周五晚上，你终于有一段完全属于自己的时间。你最想把它花在——','先点一顿想吃很久的，再泡个很长的澡，什么都不计划','终于没人打扰了，把一直拖着没做的正事一次性解决掉','大概躺床上刷手机到凌晨，然后再后悔一遍，周而复始','看一眼存款和明天的安排，选一个性价比最高的放松方式'],
+['朋友向你借钱，数目不小，且你知道他大概率还不上。你的第一反应是——','借。钱能再挣，他能开这个口，一定已经很难了','借，但认真跟他说清楚：这笔钱不用还，我们还是朋友','借不借都行，反正钱这东西生不带来，别让它定义关系','借不借都行，但我会说明这是我的选择，我不当老好人'],
+['看到"愿你被世界温柔以待"刷屏，你内心的声音是——','会鼻酸一下，然后默默把这句话送给某个具体的人','挺好，但比起被温柔以待，我更想要今晚睡个好觉','扫一眼就划过去了，温柔是很贵的东西，得自己给自己','世界从没承诺过温柔，这种话看多了反而更麻木'],
+['一份工作稳定、无聊、钱够花；另一份不稳定、你很想做、收入未知。你倾向——','先算账。看存款能撑几个月，再决定要不要赌','看哪个能让家里人更安心，我不是一个人在做选择','选想做的。人生只有一次，我不想老了后悔没试过','选哪个都差不多，反正最后都会归于平淡，那就选不讨厌的'],
+['地铁上有人晕倒，周围人都站着没动。你会——','我先上去。那一刻我不是在想应不应该，我就是在做选择','会慌，但还是会蹲下去，因为我不敢想象我装作没看见','会犹豫，毕竟多一事不如少一事，我不想惹上麻烦','先确认环境安全、别把自己搭进去，再决定要不要出手'],
+['你坚持了三年的事，一直没看到任何回报。你还会继续吗？','早就不信"坚持就有回报"这套了，只是还没找到借口停','会复盘。三年没起色说明方法或方向有问题，该止损了','只要这件事还帮到了哪怕一个人，我就不觉得白做','会继续。我信的不是回报，是我当初为什么开始'],
+['深夜，你突然想到"这一切到底为了什么"。这个念头对你来说——','经常有。答案是没有什么为了什么，想通了反而睡得着','会想，然后告诉自己：没有标准答案，我得自己定义一个','会想，然后被这个念头本身打动，觉得人生有点悲壮的美','想这个干嘛，越想越睡不着，不如去吃点好的'],
+['有人对你说"你变了，不像以前了"。你的回答是——','变了就变了，我得先对得起自己，而不是你对我的期待','人本来就是会变的，说"你没变"才是客套话','是变了。环境变了，我还停在原地才奇怪','会想一下是不是我哪里做得不好，让你不舒服了'],
+['路过一家没去过的小店，橱窗里摆着你完全用不上的东西，但你很喜欢。你——','会买。喜欢本身就是最正当的理由，不需要有用','喜欢是一时的，买回去多半也就放着了，算了吧','买。我花钱不是为了有用，是为了确认我还能取悦自己','会站在橱窗前看好久，把它拍下来，比拥有更让我满足'],
+['团队合作，功劳最终被别人领走。你——','算了，为这事生气不值得，晚上还得吃火锅呢','不行，这是我的。下次我得让自己的名字出现在明处','意料之中。职场本来就不是按功劳分配的，早习惯了','先不动声色，把证据留好，下次争取一个更稳的位置'],
+['听到"努力就会有回报"这句话，你的第一感受是——','不全信，但我会努力，因为还有人依赖着我','信。就算结果不归我，努力本身也让我成为更好的人','不太信。回报是概率事件，跟努力的关系没那么大','不信这句话，但我信"我可以主动去争取"，这是两回事'],
+['你精心安排的一天被打乱了。你——','也许这才是今天本来该发生的，顺着它走走看','那正好，随机应变说不定能撞上更开心的事','会烦躁。我的时间被打乱，就是我的利益受损','计划从来就没实现过，我早就不认真做计划了'],
+['陌生的老人向你问路，而你正好同路但要绕远。你——','先看自己赶不赶时间，赶时间就指路，不赶就带一段','带他过去。多走十分钟而已，没什么好权衡的','会带。我希望我老了的时候，也有人为我停下脚步','带不带都改变不了什么，但我今天正好有空，那就带吧'],
+['你心目中"好的生活"，最接近下面哪一句——','是我自己选的生活，不是别人替我安排好的那个','有爱，有美，有能让我心跳加速的瞬间','想吃就吃，想睡就睡，想做的事当天就能做','有底气说"不"，不用为了别人委屈自己'],
+['有人说"人终有一死，一切都会过去"。你听完——','对，所以别太当真，认真你就输了','是事实。正因为时间有限，才要先把紧要的事做掉','正因为会过去，才要在还活着的时候多对人好一点','正因为会过去，才更要留下点什么，证明我来过'],
+['做人生重大决定时，你最在意的那个标准是——','其实都无所谓，选错了也不会怎样，那就随便选','这个决定是不是我自己做的，而不是被推着走的','做完之后，我回想起来会不会觉得它很美','哪个让我接下来过得最舒服，就选哪个'],
+['收到一份礼物，包装精美但东西你并不喜欢。你——','会想怎么处理掉，转送或者挂起来，不留着占地方','心意是心意，东西是东西，两件事，我不混为一谈','先真诚道谢，人情要留住，东西怎么处理另说','会一直留着，毕竟是别人的心意，扔了会过意不去'],
+['你有限的精力，更愿意分配给——','那件我真正相信的事，哪怕它现在还看不到结果','当下。未来不确定，我懒得为它透支现在','我想成为的那个方向，我要主动塑造我自己','能打动我的人和事，没感觉的事我撑不久'],
+['朋友圈里有人发了长文，慷慨激昂地谈理想。你——','划过去了，看得我有点累，不如去看点轻松的','挺好，但理想不能当饭吃，我只关心跟我有关的','多半是自我感动，真在做事的人通常不发朋友圈','看内容。说得有道理我认同，喊口号我就当没看见'],
+['你的存款不多，但你很想去一个很远的地方。你——','会把钱先留着，万一家里有急用，我走不开','去。钱可以再攒，现在不去，可能一辈子都不会去','去了也不会改变什么，但反正留着也不会改变什么','去。这是我主动为自己做的选择，我愿意承担后果'],
+['你如何看待"意义"这件事——','意义是感受出来的，不是想出来的，它藏在某个瞬间里','意义就是此刻开不开心，想太远反而把现在毁了','意义是我自己定的，我不需要它跟别人兼容','意义多半是事后编出来的，用来安慰自己没白活'],
+['如果人生可以重来一次，你会——','会避开的只有那些明知道会亏的选择，其他的照旧','会对那些被我忽略的人好一点，钱和时间都能再挣','还是会做同样的选择，哪怕再痛一次，我不后悔','重来也一样。人还是那个人，路也差不多'],
+['一段让你很舒服、但看不到未来的关系。你——','会问自己：这是我选的吗？如果是，就不必非要有结果','舍不得。在一起的每一天都很美，我不急着要答案','现在舒服就够了，想以后干嘛，以后的事以后再说','会算。如果它消耗我多于滋养我，我会主动抽身'],
+['你在群体里通常扮演的角色是——','站在边上看着的那个，偶尔拆台，不参与集体高潮','那个把事情办成的人，没人注意到也没关系','照顾所有人的那个，谁不舒服我都先发现','点火的那个，负责让大家相信这件事值得做'],
+['你买东西的时候，最常有的念头是——','买不买都行，拥有了也不会让我更完整','我要的是我挑的，不是算法推给我的','它好不好看，有没有让我心动的那个细节','它会不会让我接下来的日子更舒服一点'],
+['有人当众让你下不来台。你会——','当场就得把话接回去，面子是我的，不能白丢','笑笑就过去了，跟不值得的人计较才是真的丢人','先记下，不急着发作，事后找最省力的办法解决','先想是不是自己哪里做得不对，能缓和就先缓和'],
+['你如何看待"规则"——','规则应该为公正服务，不合理的东西就该被改掉','规则是人定的，没有哪条是天然的，我当它是选项','我先看清规则，再决定遵守、绕过还是重写它','规则太硬了，人应该有例外，有例外才动人'],
+['理想和现实冲突的时候，你通常——','哪个让我当下不那么痛苦，就先往哪边靠一靠','我先保证自己不亏，理想不能让我饿着肚子谈','早就冲突习惯了，我一般不抱希望，就不会失望','先活下来再谈理想，活着才有谈的资格'],
+['你更容易被什么样的人打动——','那种默默对别人好、从来不邀功的人','明知做不到还要去做的人，那种笨拙的坚持','清醒的人。看透了一切，还能好好活着的人','敢为自己的人生做决定、也敢承担后果的人'],
+['你独处时最常做的事是——','发呆、听歌、看天，任由念头飘到很远的地方','吃、躺、刷视频、打游戏，怎么舒服怎么来','复盘自己的事，想想下一步怎么让自己更有筹码','刷新闻看热闹，顺便再对人类失望一点点'],
+['别人评价你"太自私"，你的感受是——','看情况。如果我只是在保护正当利益，那不算自私','会难受很久，然后下次还是忍不住先考虑别人','我只是在守住我认为对的东西，自私不是我的本意','自私不自私都是别人贴的标签，我懒得辩解'],
+['你如何面对自己的欲望——','承认它，然后选择要不要跟随，我是有主动权的','欲望本身就很美，值得被认真对待，甚至被写下来','欲望来了就满足它，压抑才是最大的浪费','欲望是我的，先搞清楚它是不是真的对我有利'],
+['面对一个明显不公正、但与你无关的安排，你——','见多了，说了也没用，我不给自己找气受','看代价。如果出头的成本太高，我选择先自保','会难受，看不下去的话，我还是会站出来说一句','不公正在哪里都是不公正，我没法假装没看见'],
+['你更喜欢哪一种"聪明"——','知道自己什么都不知道的那种清醒','敢于重新定义问题，而不是在旧框架里答得更好','能把枯燥的事说出美感来的那种聪明','知道怎么让自己活得轻松的那种聪明'],
+['你最后悔的，往往是哪一类事——','那些我明明可以争、却让出去了的机会','那些我明知道是套路、还是配合演下去的时刻','那些我一时冲动、没算清楚就下注的决定','那些我本可以多陪陪、却以为还有时间的人'],
+['你如何看待"承诺"——','承诺是要守的，哪怕代价很大，否则它就不成立','承诺只对当下有效，人会变，不必拿它绑住一生','承诺是我此刻真实的意愿，我不替未来的自己打包票','承诺最美的地方，在于说出口那一刻的真心'],
+['你的人生更像哪一种旅程——','一场自助餐，尝过、尽兴，就算没白来','一场谈判，每一步都要守住自己的底线','一场早就被写好结局的戏，我只是配合演出','一场资源管理，有限的时间、钱和精力要花对地方'],
+['你最难以忍受的状态是——','看着别人难受，而自己什么都做不了','明明知道什么是对的，却只能眼睁睁妥协','被强行塞一个"人生意义"，还要求我感恩','活成别人期待的样子，还被说"你本来就该这样"'],
+['你觉得自己身上最珍贵的东西是——','我还能被一个瞬间打动，这比什么都重要','我还能为一顿好饭、一个好天气真心地高兴','我清楚自己要什么，也不怕说出来','我看得穿，所以不太容易被人骗'],
+['假如从明天开始不用工作，你的第一周会——','先算清楚能撑多久，再决定接下来怎么安排','多陪陪家人朋友，把欠下的时间还一还','开始做那件一直想做、总说没时间做的事','什么也不做，先空几天，看看空下来是什么感觉'],
+['别人向你倾诉痛苦的时候，你通常——','听，但不替他做决定，他的人生得他自己选','会跟着一起难过，然后想办法让他看见一点光','会听，但如果太沉重，我会找个理由先撤','听一会儿可以，但不能一直消耗我的情绪'],
+['你如何看待"成功"——','成功多半是运气加包装，别太把别人的故事当真','在可控范围内把生活过稳，就是我的成功','被我帮助过的人过得好，我就觉得我没白活','离我想改变的那个世界又近了一步'],
+['你如何处理与自己不喜欢的人的关系——','无所谓，反正人生漫长，见不见都行','我会明确边界，不勉强自己，也不假装喜欢','很难假装，我会本能地远离，哪怕场面尴尬','能躲就躲，躲不掉就少接触，别影响我心情'],
+['你最容易被哪一种时刻击中——','靠自己拿下一个一直拿不下的东西的那一刻','有人说了句大实话，把体面的伪装撕开的那一刻','所有准备都对上了，事情顺顺当当落地那一刻','有人对我说"还好有你在"的那一刻'],
+['你做选择的时候，最常问自己的问题是——','这样做，我以后回想起来会不会瞧不起自己','如果结果都一样，那我是不是想太多了','这是我真正想要的，还是我被期待要的','哪个选项让我的心跳快一点'],
+['关于"改变世界"，你的想法是——','世界太重了，我先把自己的小日子过好','先改变我自己的处境，其他的事能力有限','世界不会被谁改变，只会换一批人重新演一遍','改变不了世界，但我能把手头这一块做好'],
+['你害怕的事情是——','我让在乎我的人失望，或者来不及对他们好','我活成了自己年轻时最看不起的那种人','害怕本身是多余的，我更怕白白纠结一场','我这一生，从来没有真正为自己做过选择'],
+['如果给你的人生写一句注脚，你希望是——','他认真地爱过，也被认真地爱过','他这辈子，开心的时候比不开心的时候多','他没怎么委屈过自己','他早就看明白了，但还是活完了全程']
+];
+
+/* 每题第 k 个选项对应的维度 = (i*4+k-1)%9 */
+const N=QS.length, DN=9;
+const TOTAL=new Array(DN).fill(0);
+for(let i=0;i<N;i++)for(let k=1;k<=4;k++)TOTAL[(i*4+k-1)%DN]++;
+
+/* ================= 状态 ================= */
+let idx=0, ans=new Array(N).fill(-1), res=null;
+const $=s=>document.querySelector(s);
+const go=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo(0,0)};
+
+function shuffle(arr,seed){let s=seed*9301+49297;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function start(){/* 授权码验证门：点「开始测评」先验证授权码，通过后才真正开始 */
+  window.__szAfterAuth = function(){ idx=0; ans=new Array(N).fill(-1); render(); go('quiz'); };
+  initFun.startTest(); }
+function render(){
+  const q=QS[idx];
+  $('#cNum').textContent=String(idx+1).padStart(2,'0');
+  $('#cPct').textContent=Math.round(idx/N*100)+'%';
+  $('#cBar').style.width=((idx+1)/N*100)+'%';
+  $('#cLab').textContent='Q'+(idx+1)+' · 凭第一直觉选';
+  $('#cTitle').textContent=q[0];
+  const opts=[1,2,3,4].map(k=>({d:(idx*4+k-1)%DN,t:q[k]}));
+  const view=shuffle(opts,idx+7);
+  $('#cOpts').innerHTML=view.map((o,i)=>
+    '<div class="opt'+(ans[idx]===o.d?' on':'')+'" data-d="'+o.d+'" onclick="pick('+o.d+')">'+
+    '<div class="k">'+'ABCD'[i]+'</div><div class="t">'+o.t+'</div></div>').join('');
+  $('#btnBack').className='back'+(idx===0?' off':'');
+}
+function pick(d){
+  ans[idx]=d;
+  document.querySelectorAll('#cOpts .opt').forEach(el=>{
+    el.classList.toggle('on', Number(el.dataset.d)===d)});
+  setTimeout(()=>{ if(idx<N-1){idx++;render()}else{finish()} },320);
+}
+function prev(){if(idx>0){idx--;render()}}
+
+/* ================= 计算 ================= */
+function finish(){
+  const sc=new Array(DN).fill(0);
+  ans.forEach(d=>{if(d>=0)sc[d]++});
+  const exp=TOTAL.map(t=>t/4);
+  const sd=TOTAL.map(t=>Math.sqrt(t*0.25*0.75));
+  const z=sc.map((v,i)=>(v-exp[i])/sd[i]);
+  const order=z.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v);
+  const idxv=z.map(v=>Math.max(18,Math.min(99,Math.round(50+v*13))));
+  res={sc,z,order,idxv,main:order[0].i,sub:order[1].i,third:order[2].i};
+  go('loading');
+  const steps=['正在读取你的 48 个选择…','比对 9 种思维风格…','计算你的主导倾向…','排除干扰选项…','生成你的风格画像…','快好了，正在最后校准…'];
+  let s=0;const t=$('#loadtxt');
+  const timer=setInterval(()=>{s++;if(s<steps.length){t.textContent=steps[s]}else{clearInterval(timer);showResult()}},420);
+}
+
+/* ================= 雷达图 ================= */
+function radarSVG(){
+  const cx=200,cy=170,R=92,LR=118;
+  const ang=i=>(-90+i*40)*Math.PI/180;
+  /* 九边形蛛网：3 层同心九边形 + 轴线 */
+  const ringPts=rr=>{let p='';for(let i=0;i<9;i++){const a=ang(i);p+=(cx+R*rr*Math.cos(a)).toFixed(1)+','+(cy+R*rr*Math.sin(a)).toFixed(1)+' '}return p.trim()};
+  let s='<svg viewBox="0 0 400 340" class="radar">';
+  [.33,.66,1].forEach(rr=>{s+='<polygon points="'+ringPts(rr)+'" fill="none" stroke="#E2DBC6" stroke-width="1"/>'});
+  for(let i=0;i<9;i++){const a=ang(i);
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="#E2DBC6" stroke-width="1"/>';}
+  let poly='';
+  for(let i=0;i<9;i++){const a=ang(i);const v=res.idxv[i]/100*.9+.08;
+    poly+=(cx+R*v*Math.cos(a)).toFixed(1)+','+(cy+R*v*Math.sin(a)).toFixed(1)+' ';}
+  s+='<polygon points="'+poly.trim()+'" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>';
+  for(let i=0;i<9;i++){const a=ang(i);const v=res.idxv[i]/100*.9+.08;
+    s+='<circle cx="'+(cx+R*v*Math.cos(a)).toFixed(1)+'" cy="'+(cy+R*v*Math.sin(a)).toFixed(1)+'" r="3" fill="#FCFAF5" stroke="var(--accent)" stroke-width="1.6"/>';}
+  for(let i=0;i<9;i++){const a=ang(i);const c=Math.cos(a);
+    const anchor=c>0.3?'start':(c<-0.3?'end':'middle');
+    const lx=cx+LR*c, ly=cy+LR*Math.sin(a);
+    s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" dominant-baseline="middle" class="rl'+(i===res.main?' main':'')+'">'+DIMS[i].n+'</text>';}
+  return s+'</svg>';
+}
+
+/* ================= 结果页 ================= */
+function showResult(){
+  const m=DIMS[res.main], s=DIMS[res.sub], th=DIMS[res.third];
+  /* 分流：第1名与第2名 z 分差 < 0.35 → 混合型；否则 → 单一主义 */
+  const mixed=(res.z[res.main]-res.z[res.sub])<0.35;
+  const titleHtml=mixed
+    ? '<div class="mtag"><i></i>你 是 混 合 型<i></i></div>'+
+      '<h2 class="serif">'+m.n+' <span class="x">×</span> '+s.n+'</h2>'+
+      '<div class="div"><i></i><b></b><i></i></div>'+
+      '<div class="hxcmb">'+s.hx+' · '+m.role+'</div>'
+    : '<div class="cat"><i></i>你 的 结 果<i></i></div>'+
+      '<h2 class="serif solo">'+m.n+'</h2>'+
+      '<div class="div"><i></i><b></b><i></i></div>'+
+      '<div class="hxcmb">'+s.aj+m.nn+'</div>';
+  document.documentElement.style.setProperty('--accent',m.c);
+  const rows=res.order.map((o,i)=>{
+    const d=DIMS[o.i];
+    return '<div class="dimrow'+(i===0?' top':'')+'"><div class="nm">'+d.n+'</div>'+
+      '<div class="tr"><i data-w="'+res.idxv[o.i]+'"></i></div>'+
+      '<div class="vl">'+res.idxv[o.i]+'%</div></div>'}).join('');
+  const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+  const sayReal=m.mis.map(t=>{
+    const p=t.split('，其实');
+    return {say:'「'+p[0].replace(/^别人以为你/,'')+'」',real:p[1]||''};
+  });
+  $('#result').innerHTML=
+  '<div class="hero"><div>'+
+    titleHtml+
+    '<div class="chips">'+m.kw.slice(0,3).map(k=>'<span>'+k+'</span>').join('')+'</div>'+
+    '<div class="sl serif">「'+m.sl+'」</div>'+
+    '<div class="ringwrap">'+
+      '<svg width="88" height="88" viewBox="0 0 88 88">'+
+        '<circle cx="44" cy="44" r="38" fill="none" stroke="var(--line)" stroke-width="3"/>'+
+        '<circle id="ringArc" cx="44" cy="44" r="38" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" transform="rotate(-90 44 44)"/>'+
+        '<text id="ringNum" x="44" y="50" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)" font-family="Georgia,serif">0</text>'+
+      '</svg>'+
+      '<div class="ringlab">契 合 指 数</div></div></div></div>'+
+
+  '<div class="sec"><h3><i>01</i>风格光谱</h3>'+radarSVG()+
+    '<div style="height:26px"></div>'+rows+
+    '<div class="note">按你的 48 次选择换算，数值越高代表你越常以此方式理解世界</div></div>'+
+
+  '<div class="sec"><h3><i>02</i>三重底色</h3><div class="read">'+
+    '<p><b class="ac">主色 · '+m.n+'</b><br>你人生的默认设置。压力之下、来不及思考时，跳出来的那一个总是它。</p>'+
+    '<p><b>第二重 · '+s.n+'</b><br>'+s.sub+'</p>'+
+    '<p><b>第三重余韵 · '+th.n+'</b><br>它不常出现，但在某些特定时刻会被激活，是你身上不太被人看见的那一面。</p>'+
+    '</div></div>'+
+
+  '<div class="sec"><h3><i>03</i>你的信条</h3><div class="credo">'+
+    m.cr.map((c,i)=>'<div class="cr"><span class="no">0'+(i+1)+'</span><span class="tx serif">'+c+'</span></div>').join('')+
+    '</div></div>'+
+
+  '<div class="sec"><h3><i>04</i>详细解读</h3><div class="read"><p>'+m.who+'</p></div></div>'+
+
+  '<div class="sec"><h3><i>05</i>为什么会这样</h3><div class="read"><p>'+m.why+'</p></div></div>'+
+
+  '<div class="sec"><h3><i>06</i>日常的样子</h3><ul class="list">'+li(m.daily)+'</ul></div>'+
+
+  '<div class="sec"><h3><i>07</i>别人说 / 你其实</h3><div class="two">'+
+    '<div class="col"><div class="lb">他 们 说</div>'+sayReal.map(x=>'<div class="say">'+x.say+'</div>').join('')+'</div>'+
+    '<div class="col"><div class="lb">你 其 实</div>'+sayReal.map(x=>'<p>'+x.real+'</p>').join('')+'</div>'+
+    '</div></div>'+
+
+  '<div class="sec"><h3><i>08</i>更深一层</h3><div class="read">'+
+    '<p><b>你的阴影面</b><br>'+m.sh+'</p>'+
+    '<p><b>你在关系里</b><br>'+m.rel+'</p>'+
+    '</div></div>'+
+
+  '<div class="sec"><h3><i>09</i>能量与消耗</h3><div class="two">'+
+    '<div class="col"><div class="lb"><b>+</b> 让 你 充 电</div>'+m.gain.map(x=>'<p>'+x+'</p>').join('')+'</div>'+
+    '<div class="col"><div class="lb"><b>−</b> 让 你 耗 尽</div>'+m.drain.map(x=>'<p>'+x+'</p>').join('')+'</div>'+
+    '</div></div>'+
+
+  '<div class="sec"><h3><i>10</i>相合与距离</h3><div class="pair">'+
+    '<div class="pcard good"><div class="lb">最 合 拍</div><div class="nm2 serif">'+DIMS[m.ally].n+'</div><p>'+DIMS[m.ally].sl+'</p></div>'+
+    '<div class="pcard"><div class="lb">容 易 磨 损</div><div class="nm2 serif">'+DIMS[m.clash].n+'</div><p>'+DIMS[m.clash].sl+'</p></div>'+
+    '</div><div class="note">合拍不代表一样，磨损也不代表错——它们只是你性格张力的两头</div></div>'+
+
+  '<div class="sec"><h3><i>11</i>可以试试</h3><div class="tips">'+
+    m.tips.map((t,i)=>'<div class="tp"><span class="no">0'+(i+1)+'</span><span class="tx">'+t+'</span></div>').join('')+
+    '</div></div>'+
+
+  '<div class="sec"><h3><i>12</i>一句话</h3><div class="quote">'+
+    '<p class="serif">'+m.mf+'</p>'+
+    '<div class="qm">— '+m.n+' · '+m.en.toUpperCase()+' —</div></div></div>'+
+
+  '<div class="acts">'+
+    '<button class="b1" onclick="makePoster()">生成我的主义海报</button>'+
+    '<button class="b2" onclick="copyText()">复制结果文案</button>'+
+    '<button class="b2" onclick="backHome()">再测一次</button>'+
+  '</div>'+
+  '<div id="posterBox"><img id="pimg"><div class="pt">长按图片保存到相册</div></div>'+
+  '<div class="foot2">48 道题 · 9 种思维风格<br>没有对错之分，只有你更习惯怎么理解世界<br>结果仅供娱乐参考</div>';
+
+  go('result');
+  setTimeout(()=>{document.querySelectorAll('.dimrow .tr i').forEach(e=>e.style.width=e.dataset.w+'%')},260);
+  let n=0;const target=res.idxv[res.main];
+  const CIRC=238.76;
+  const ci=setInterval(()=>{n+=Math.ceil(target/26);if(n>=target){n=target;clearInterval(ci)}
+    const el=$('#ringNum');if(!el)return;
+    el.textContent=n;
+    const arc=$('#ringArc');if(arc)arc.style.strokeDashoffset=(CIRC*(1-n/100)).toFixed(1);
+  },28);
+}
+
+/* ================= 海报 ================= */
+function makePoster(){
+  const m=DIMS[res.main],s=DIMS[res.sub],W=1080,H=1920;
+  const mixed=(res.z[res.main]-res.z[res.sub])<0.35;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');
+  x.fillStyle='#F5F1E9';x.fillRect(0,0,W,H);
+  const S='Songti SC,STSong,SimSun,serif', B='-apple-system,PingFang SC,Microsoft YaHei,sans-serif';
+  x.textAlign='center';x.textBaseline='alphabetic';
+  if(mixed){
+    x.fillStyle=m.c;x.font='bold 30px '+B;x.fillText('你 是 混 合 型',W/2,190);
+    x.fillStyle='#211D17';x.font='bold 88px '+S;
+    x.fillText(m.n.replace('主义','')+' × '+s.n.replace('主义',''),W/2,330);
+    x.fillStyle=m.c;x.font='40px '+S;x.fillText(s.hx+' · '+m.role,W/2,415);
+  }else{
+    x.fillStyle='#8B8578';x.font='24px '+B;x.fillText('你 的 结 果',W/2,190);
+    x.fillStyle='#211D17';x.font='bold 150px '+S;x.fillText(m.n,W/2,400);
+    x.fillStyle=m.c;x.font='bold 52px '+S;x.fillText(s.aj+m.nn,W/2,490);
+  }
+  x.strokeStyle='rgba(33,29,23,.35)';x.lineWidth=2;x.beginPath();x.moveTo(430,485);x.lineTo(650,485);x.stroke();
+  x.fillStyle='#4A443A';x.font='40px '+S;wrap(x,m.sl,W/2,575,860,58);
+
+  /* 海报雷达（九边形蛛网） */
+  const rcx=W/2,rcy=1130,RR=200;
+  const ang=i=>(-90+i*40)*Math.PI/180;
+  const ringPts=rr=>{let p='';for(let i=0;i<9;i++){const a=ang(i);p+=(rcx+RR*rr*Math.cos(a)).toFixed(1)+','+(rcy+RR*rr*Math.sin(a)).toFixed(1)+' '}return p.trim()};
+  x.strokeStyle='#DCD5C0';x.lineWidth=2;
+  [.33,.66,1].forEach(rr=>{const pts=ringPts(rr).split(' ');x.beginPath();pts.forEach((pt,i)=>{const[px,py]=pt.split(',').map(Number);i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.stroke()});
+  for(let i=0;i<9;i++){const a=ang(i);x.beginPath();x.moveTo(rcx,rcy);x.lineTo(rcx+RR*Math.cos(a),rcy+RR*Math.sin(a));x.stroke()}
+  x.beginPath();
+  for(let i=0;i<9;i++){const a=ang(i);const v=res.idxv[i]/100*.9+.08;
+    const px=rcx+RR*v*Math.cos(a),py=rcy+RR*v*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}
+  x.closePath();x.globalAlpha=.15;x.fillStyle=m.c;x.fill();x.globalAlpha=1;
+  x.strokeStyle=m.c;x.lineWidth=3;x.stroke();
+  for(let i=0;i<9;i++){const a=ang(i);const v=res.idxv[i]/100*.9+.08;
+    x.beginPath();x.arc(rcx+RR*v*Math.cos(a),rcy+RR*v*Math.sin(a),5,0,7);
+    x.fillStyle='#FCFAF5';x.fill();x.strokeStyle=m.c;x.lineWidth=2.5;x.stroke()}
+  for(let i=0;i<9;i++){const a=ang(i);
+    x.fillStyle=i===res.main?m.c:'#8B8578';
+    x.font=(i===res.main?'bold 28px ':'26px ')+B;
+    x.fillText(DIMS[i].n,rcx+(RR+54)*Math.cos(a),rcy+(RR+54)*Math.sin(a)+9)}
+
+  x.fillStyle='#211D17';x.font='40px '+S;wrap(x,'「'+m.mf+'」',W/2,1600,860,58);
+  x.fillStyle='#B4AD9C';x.font='22px '+B;x.fillText('48 个场景 · 9 种思维风格',W/2,1780);
+  x.fillText('结果仅供娱乐参考',W/2,1826);
+
+  $('#pimg').src=cv.toDataURL('image/png');$('#posterBox').style.display='block';
+  toast('海报已生成，长按可保存');
+  setTimeout(()=>$('#posterBox').scrollIntoView({behavior:'smooth',block:'center'}),200);
+}
+function wrap(x,t,cx,cy,maxw,lh){let line='',yy=cy;
+  for(let i=0;i<t.length;i++){const test=line+t[i];
+    if(x.measureText(test).width>maxw&&line){x.fillText(line,cx,yy);line=t[i];yy+=lh}else line=test}
+  x.fillText(line,cx,yy)}
+
+/* ================= 分享文案 ================= */
+function shareText(){
+  const m=DIMS[res.main],s=DIMS[res.sub],th=DIMS[res.third];
+  return '我测了「9 种不同的你」，48 个瞬间，结果意外地准。\n\n'+
+  ((res.z[res.main]-res.z[res.sub])<0.35
+    ? '我是混合型：'+m.n+' × '+s.n+'（'+s.hx+' · '+m.role+'）'
+    : '我是：'+m.n+'（'+s.aj+m.nn+'）')+'\n'+
+  '契合指数 '+res.idxv[res.main]+'\n'+
+  '一句话：'+m.sl+'\n\n'+
+  '第二重底色：'+s.n+'\n第三重余韵：'+th.n+'\n\n'+
+  '我的关键词：'+m.kw.slice(0,3).join(' / ')+'\n\n'+
+  '关于我：'+m.who.slice(0,60)+'…\n\n'+
+  '我的主义宣言：\n「'+m.mf+'」\n\n'+
+  '最合得来的主义：'+DIMS[m.ally].n+'｜最容易磨损：'+DIMS[m.clash].n+'\n\n'+
+  '#9种不同的你 #自我认识 #性格观察 #思维方式';
+}
+function copyText(){
+  const t=shareText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast('文案已复制，去粘贴吧'),()=>fallbackCopy(t));
+  }else fallbackCopy(t);
+}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity=0;
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('文案已复制')}catch(e){toast('复制失败，请手动选择')}document.body.removeChild(ta)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1900)}
+
+function backHome(){go('intro')}
+</script>
+
+<!-- 授权码验证配置（必须在顶层，不能放进闭包） -->
+<script>
+const initFun = new init({
+  url: 'https://xhslink.com/m/63GtR8abun3',   // 小红书商品链接，换成你自己的
+  title: '9种思维风格测评',
+  type: 'siwei',                               // 唯一标识，与其他量表不重复即可
+  success() {
+    const fn = window.__szAfterAuth;
+    window.__szAfterAuth = null;
+    if (fn) fn();                              // 验证通过后执行被拦截的动作
+  }
+});
+</script>
+<script>
+/* 静态部署补丁2：跳过授权码弹窗，点「开始测评」直接进入答题 */
+(function(){
+  if (typeof initFun === 'undefined') return;   /* const 声明不挂在 window 上 */
+  initFun.startTest = function(){
+    var fn = window.__szAfterAuth;
+    window.__szAfterAuth = null;
+    if (fn) fn();
+  };
+})();
+</script>
+</body>
+</html>
